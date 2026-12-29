@@ -11,22 +11,14 @@
     <meta name="title" content="ACCEDER | JOE'SPORTS - Zapatillas e indumentaria para el deporte">
     <meta name="description" content="¡Conoce JOE'SPORTS! Pagá en cuotas sin interés con tu tarjeta de crédito y recibí tu compra en todo el país o retirala en nuestra sucursal gratis.">
     <!--!PROTOCOLO OPEN GRAPH-->
-    <!--TYPE-->
     <meta property="og:type" content="Web site">
-
-    <!--TITLE-->
-    <!--<meta property="og:title" content="">-->
-
-    <!--URL-->
     <meta property="og:url" content="https://joesports.netlify.app/pages/acceder.html">
-
-    <!--DESCRIPCION-->
     <meta property="og:description" content="¡Conoce JOE'SPORTS! Pagá en cuotas sin interés con tu tarjeta de crédito y recibí tu compra en todo el país o retirala en nuestra sucursal gratis">
 
     <!--FAVICON-->
     <link rel="shortcut icon" href="../img/favicon.ico" type="image/x-icon">
 
-    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/estilos.css">
     <title>Iniciar Sesión | JOE'SPORTS</title>
 </head>
 <body>
@@ -44,46 +36,63 @@
         </nav>
     </header>
 
-    <main>
-        <section>
-            <h2>Iniciar Sesión</h2>
-            <form action="" method="" enctype="">
-            <div>
-                <label for="nombre">Usuario:</label>
-                <input type="text" name="usuario" id="usuario">
-            </div>
-            <div>
-                <label for="nombre">Contraseña:</label>
-                <input type="password" name="contrasena" id="contrasena">
-            </div>
-            <div>
-                <input type="submit" value="Enviar">
-                <input type="reset" value="Limpiar">
-            </div>
-        </form>
-    </section>
+    <main class="auth-page">
+        <section class="auth-card" aria-labelledby="acceder-titulo">
+            <header class="auth-card__header">
+                <h1 id="acceder-titulo">Iniciar sesión</h1>
+                <p>Entra a tu cuenta de JOE'SPORTS con Google o con tu correo.</p>
+            </header>
 
+            <button type="button" class="btn btn--google" id="btn-google-login">
+                <span>Continuar con Google</span>
+            </button>
+
+            <div class="auth-divider" role="separator">
+                <span>o ingresa con tu correo</span>
+            </div>
+
+            <div id="form-feedback" class="form-feedback" role="status" aria-live="polite" hidden></div>
+
+            <form id="login-form" class="auth-form" novalidate>
+                <div class="form-field">
+                    <label for="email">Correo electrónico</label>
+                    <input
+                        id="email"
+                        name="email"
+                        type="email"
+                        autocomplete="email"
+                        required
+                    />
+                </div>
+
+                <div class="form-field">
+                    <label for="contrasena">Contraseña</label>
+                    <input
+                        id="contrasena"
+                        name="contrasena"
+                        type="password"
+                        autocomplete="current-password"
+                        required
+                    />
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn--primary">Iniciar sesión</button>
+                    <button type="reset" class="btn btn--ghost">Limpiar</button>
+                </div>
+            </form>
+
+            <p class="form-hint" style="margin-top: 1rem;">
+                ¿Todavía no tienes cuenta? <a href="./registro.html" style="color: #06b6d4;">Registrate aquí</a>.
+            </p>
+        </section>
     </main>
 
 
-
-    <footer id="pie">
-        <div>
-            <p>© 2023 JoeSport.</p>
-            <p>Nuestro sitio posee toda la seguridad para tu compra.</p>
-            <a href="">ACERCA DE NOSOTROS</a>
-            <a href="https://www.facebook.com/" target="_blank"><img src="../img/facebook.png" alt="Logo Facebook"></a>
-            <a href="https://www.instagram.com/" target="_blank"><img src="../img/instagram.png" alt="Logo Instagram"></a>
-            <a href="https://www.twitter.com/" target="_blank"><img src="../img/gorjeo.png" alt="Logo Twitter"></a>
-            <a href="https://www.gmail.com/" target="_blank"><img src="../img/gmail.png" alt="Logo Gmail"></a>
-    
-        </div>
-        
-    
-    </footer>
-
-
+    <script type="module" src="../js/auth-login.js"></script>
+    <script type="module" src="./js/navbar-auth.js"></script>
+    <footer class="site-footer"></footer>
+    <script type="module" src="../js/footer.js"></script>
 
 </body>
-
 </html>

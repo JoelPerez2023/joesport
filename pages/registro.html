@@ -11,23 +11,15 @@
     <meta name="title" content="JOE'SPORTS - Zapatillas e indumentaria para el deporte">
     <meta name="description" content="¡Conoce JOE'SPORTS! Pagá en cuotas sin interés con tu tarjeta de crédito y recibí tu compra en todo el país o retirala en nuestra sucursal gratis">
     <!--!PROTOCOLO OPEN GRAPH-->
-    <!--TYPE-->
     <meta property="og:type" content="Web site">
-
-    <!--TITLE-->
-    <!--<meta property="og:title" content="">-->
-
-    <!--URL-->
     <meta property="og:url" content="https://joesports.netlify.app/pages/registro.html">
-
-    <!--DESCRIPCION-->
     <meta property="og:description" content="¡Conoce JOE'SPORTS! Pagá en cuotas sin interés con tu tarjeta de crédito y recibí tu compra en todo el país o retirala en nuestra sucursal gratis">
 
     <!--FAVICON-->
     <link rel="shortcut icon" href="../img/favicon.ico" type="image/x-icon">
 
-
-    <link rel="stylesheet" href="../css/style.css">
+    <!-- Coincide con css/estilos.css de tu script build-css -->
+    <link rel="stylesheet" href="../css/estilos.css">
     <title>Registro | JOE'SPORTS</title>
 </head>
 
@@ -46,77 +38,97 @@
         </nav>
     </header>
 
-    <main>
-        <section>
-            <h2>Nueva Cuenta:</h2>
-            <form action="" method="" enctype="">
-                <div>
-                    <label for="nombre">Nombre:</label>
-                    <input type="text" name="nombre" id="nombre">
-                </div>
-                <div>
-                    <label for="apellido">Apellido:</label>
-                    <input type="text" name="apellido" id="apellido">
-                </div>
-                <div>
-                    <label for="contrasena">Contraseña:</label>
-                    <input type="password" name="" id="contrasena">
+    <main class="auth-page">
+        <section class="auth-card" aria-labelledby="registro-titulo">
+            <header class="auth-card__header">
+                <h1 id="registro-titulo">Nueva cuenta</h1>
+                <p>Crea tu perfil en JoeSport o continúa con tu cuenta de Google.</p>
+            </header>
 
-                </div>
-                <h2>Genero:</h2>
-                <div>
-                    <label for="masculino">Maculino</label>
-                    <input type="radio" name="genero">
-                    <label for="femeninino">Femenino</label>
-                    <input type="radio" name="genero">
-                    <label for="otro">Otro</label>
-                    <input type="radio" name="genero">
-                </div>
-                <div>
-                    <h2>Seleciona Tu Pais:</h2>
-                    <select name="" id="">Pais
-                        <option value="">Argentina</option>
-                        <option value="">Venezuela</option>
-                        <option value="">Estados Unidos</option>
-                        <option value="">Chile</option>
-                        <option value="">Uruguay</option>
-                        <option value="">Bolivia</option>
-                        <option value="">Brasil</option>
+            <button type="button" class="btn btn--google" id="btn-google-register">
+                <span>Continuar con Google</span>
+            </button>
 
+            <div class="auth-divider" role="separator">
+                <span>o regístrate con tus datos</span>
+            </div>
+
+            <div id="form-feedback" class="form-feedback" role="status" aria-live="polite" hidden></div>
+
+            <form id="registro-form" class="auth-form" novalidate>
+                <div class="form-grid">
+                    <div class="form-field">
+                        <label for="nombre">Nombre</label>
+                        <input id="nombre" name="nombre" type="text" autocomplete="given-name" required />
+                    </div>
+
+                    <div class="form-field">
+                        <label for="apellido">Apellido</label>
+                        <input id="apellido" name="apellido" type="text" autocomplete="family-name" required />
+                    </div>
+                </div>
+
+                <div class="form-field">
+                    <label for="email">Correo electrónico</label>
+                    <input id="email" name="email" type="email" autocomplete="email" required />
+                </div>
+
+                <div class="form-field">
+                    <label for="password">Contraseña</label>
+                    <input
+                        id="password"
+                        name="password"
+                        type="password"
+                        minlength="8"
+                        autocomplete="new-password"
+                        required
+                    />
+                    <small class="form-hint">Mínimo 8 caracteres.</small>
+                </div>
+
+                <fieldset class="form-fieldset">
+                    <legend>Género</legend>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="genero" value="masculino" required />
+                            <span>Masculino</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="genero" value="femenino" />
+                            <span>Femenino</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="genero" value="otro" />
+                            <span>Otro</span>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <div class="form-field">
+                    <label for="pais">Selecciona tu país</label>
+                    <select id="pais" name="pais" autocomplete="country" required>
+                        <option value="">Cargando países...</option>
                     </select>
                 </div>
 
-                <div>
-                    <h2>Dejanos tu mensaje</h2>
-                    <textarea name="" id="" cols="30" rows="10"></textarea>
+                <label class="checkbox-option">
+                    <input id="terminos" name="terminos" type="checkbox" required />
+                    <span>Acepto los términos y condiciones de JoeSport.</span>
+                </label>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn--primary">Crear cuenta</button>
+                    <button type="reset" class="btn btn--ghost">Limpiar formulario</button>
                 </div>
-
-                <div>
-                    <input type="submit" value="Enviar Formulario">
-                    <input type="reset" value="Limpiar Formulario">
-                </div>
-
-                
-
             </form>
-            
-
         </section>
     </main>
-   
-    <footer id="pie">
-        <div>
-            <p>© 2023 JoeSport.</p>
-            <p>Nuestro sitio posee toda la seguridad para tu compra.</p>    
-            <a href="">ACERCA DE NOSOTROS</a>
-            <a href="https://www.facebook.com/" target="_blank"><img src="../img/facebook.png" alt="Logo Facebook"></a>
-            <a href="https://www.instagram.com/" target="_blank"><img src="../img/instagram.png" alt="Logo Instagram"></a>
-            <a href="https://www.twitter.com/" target="_blank"><img src="../img/gorjeo.png" alt="Logo Twitter"></a>
-            <a href="https://www.gmail.com/" target="_blank"><img src="../img/gmail.png" alt="Logo Gmail"></a>
 
-        </div>
-    </footer>
-   
-    
+
+    <script defer src="../js/registro-paises.js"></script>
+    <script type="module" src="../js/auth-registro.js"></script>
+    <footer class="site-footer"></footer>
+    <script type="module" src="../js/footer.js"></script>
+
 </body>
 </html>

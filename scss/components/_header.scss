@@ -1,40 +1,54 @@
 /*---HEADER-----*/
 
-header{
-    background: rgb(2,0,36);
-    background: linear-gradient(90deg, rgba(2,0,36,1) 16%, rgba(4,39,62,1) 51%, rgba(0,212,255,1) 100%);
-    position: sticky;
-    top: 0;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    z-index: 10;
+header {
+  position: static;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 54px; // ajusta a 52-60px según el alto exacto de las otras páginas
+  padding: 0.35rem 1.5rem;
+  background: linear-gradient(
+    90deg,
+    rgb(2, 0, 36) 16%,
+    rgb(4, 39, 62) 51%,
+    rgb(0, 212, 255) 100%
+  );
 
-    h1{
-        font-size: 40px;
-        font-weight:500;
-        color:white;
-    }
-    nav{
-        ul{
-            list-style: none;
-            display: flex;
+  h1 {
+    margin: 0;
+    font-size: 36px; // si en las otras es 40px, deja 40px y baja el padding del header
+    font-weight: 500;
+    line-height: 1;
+    color: #fff;
+  }
 
-            li{
-                list-style: none;
-                margin: 10px 15px 15px 10px;
-                display: flex;
+  nav {
+    ul {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      margin: 0;
+      padding: 0;
 
-                a{
-                    text-decoration: none;
-                    color: white;
-                    transition: 0.5s;
-                    &:hover{
-                        color: rgb(53, 24, 24);
-}
-                    }
-                }
-            }
+      li {
+        display: flex;
+        align-items: center;
+
+        a {
+          text-decoration: none;
+          color: #fff;
+          white-space: nowrap;
+          transition: color 0.3s ease;
+
+          &:hover {
+            color: rgb(53, 24, 24);
+          }
         }
+      }
     }
+  }
+}
+
+
 
